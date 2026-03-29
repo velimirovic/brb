@@ -1,0 +1,84 @@
+<div class="game-container">
+  <!-- Header -->
+  <div class="game-header">
+    <button class="back-btn" (click)="onRestart()">
+      <span class="back-text">Reset</span>
+    </button>
+    <!-- Cooldown display -->
+    <div class="cooldown-info-inline" *ngIf="!canClickButton">
+      <span class="cooldown-text-inline">Čekaj</span>
+      <span class="cooldown-timer-inline">{{ cooldownSeconds }}s</span>
+    </div>
+    <button class="mute-btn" (click)="toggleMute()" [class.muted]="isMuted" title="Toggle sound">
+      <span class="material-icons">{{ isMuted ? 'volume_off' : 'volume_up' }}</span>
+    </button>
+    <div class="punishment-badge" *ngIf="punishments > 0">
+      <span class="punishment-icon">☠</span>
+      <span class="punishment-count">{{ punishments }}</span>
+    </div>
+  </div>
+
+  <!-- Progress bar -->
+  <!-- Removed per user request -->
+
+  <!-- Card area -->
+  <div class="card-area" *ngIf="!gameOver">
+    <div
+      class="card"
+      [class.card-exit]="swipeDirection"
+      [class.card-entering]="cardAnimating"
+      [style.background-color]="currentCard.color"
+      [style.color]="currentCard.textColor"
+      (animationend)="onCardAnimationEnd()"
+      *ngIf="currentCard"
+    >
+      <!-- Category badge -->
+      <div class="card-category">
+        <span class="material-icons category-icon" *ngIf="currentCard.icon === 'star'">star</span>
+        <span class="category-icon" *ngIf="currentCard.icon === 'skull'">☠</span>
+        <span class="category-name">{{ currentCard.categoryName }}</span>
+      </div>
+
+      <!-- Card text -->
+      <div class="card-content">
+        <p class="card-text">{{ currentCard.text }}</p>
+      </div>
+
+      <!-- Card footer -->
+      <div class="card-footer">
+        <div class="card-footer-text">BE REAL BRO</div>
+        <div class="card-dot" [style.background-color]="currentCard.color"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game over -->
+  <div class="game-over" *ngIf="gameOver">
+    <div class="game-over-card">
+      <h2>Igra je završena!</h2>
+      <div class="game-over-stats">
+        <div class="go-stat">
+          <span class="go-stat-number">{{ totalCards }}</span>
+          <span class="go-stat-label">Ukupno kartica</span>
+        </div>
+        <div class="go-stat">
+          <span class="go-stat-number">{{ punishments }}</span>
+          <span class="go-stat-label">Kazni</span>
+        </div>
+      </div>
+      <button class="restart-btn" (click)="onRestart()">Igraj ponovo</button>
+    </div>
+  </div>
+
+  <!-- Action buttons -->
+  <div class="actions" *ngIf="!gameOver">
+    <button class="action-btn punishment-btn" (click)="onPunishment()" [disabled]="!canClickButton">
+      <span class="btn-icon">☠</span>
+      <span class="btn-label">Kazna</span>
+    </button>
+    <button class="action-btn next-btn" (click)="onNext()" [disabled]="!canClickButton">
+      <span class="btn-label">Sledeća</span>
+      <span class="material-icons btn-icon">arrow_forward</span>
+    </button>
+  </div>
+</div>

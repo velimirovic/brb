@@ -1,0 +1,20 @@
+<svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .brb-text { font-family: 'League Spartan', Arial, sans-serif; font-weight: 800; letter-spacing: 8px; }
+      .brb-main { font-size: 72px; fill: #FF751F; }
+      .brb-sub { font-size: 20px; fill: rgba(255, 117, 31, 0.6); }
+    </style>
+  </defs>
+  
+  <!-- Background circle -->
+  <circle cx="150" cy="150" r="145" fill="none" stroke="rgba(255, 117, 31, 0.3)" stroke-width="2"/>
+  
+  <!-- Main text -->
+  <text x="150" y="130" class="brb-text brb-main" text-anchor="middle">BE</text>
+  <text x="150" y="165" class="brb-text brb-main" text-anchor="middle">REAL</text>
+  <text x="150" y="200" class="brb-text brb-main" text-anchor="middle">BRO</text>
+  
+  <!-- Subtitle -->
+  <text x="150" y="230" class="brb-text brb-sub" text-anchor="middle">THE GAME</text>
+</svg>

@@ -1,0 +1,624 @@
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.game-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  padding: 1rem;
+  padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  gap: 0.5rem;
+}
+
+// Header
+.game-header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0.5rem 0;
+  gap: 0.5rem;
+
+  .back-btn {
+    order: 1;
+  }
+
+  .cooldown-info-inline {
+    order: 2;
+  }
+
+  .mute-btn {
+    order: 3;
+    margin-left: auto;
+  }
+
+  .punishment-badge {
+    order: 4;
+  }
+}
+
+.back-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 1.2rem;
+  min-width: 65px;
+  height: 40px;
+  background: rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 12px;
+  color: rgba(0, 0, 0, 0.6);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  font-family: 'League Spartan', sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+    background: radial-gradient(circle at 30% 40%, rgba(255, 117, 31, 0.08), transparent 60%);
+    pointer-events: none;
+  }
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.12);
+    color: #000;
+    border-color: rgba(0, 0, 0, 0.2);
+  }
+
+  &:active {
+    transform: scale(0.92);
+  }
+}
+
+.back-text {
+  position: relative;
+  z-index: 1;
+}
+
+.mute-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 12px;
+  color: rgba(0, 0, 0, 0.6);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+
+  .material-icons {
+    font-size: 1.3rem;
+    transform: translateY(-1px);
+  }
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.12);
+    color: #000;
+    border-color: rgba(0, 0, 0, 0.2);
+  }
+
+  &:active {
+    transform: scale(0.92);
+  }
+
+  &.muted {
+    opacity: 0.5;
+  }
+}
+
+.stats {
+  font-family: 'League Spartan', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(0, 0, 0, 0.04);
+  padding: 0.4rem 0.8rem;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.08);
+    border-color: rgba(255, 117, 31, 0.2);
+  }
+}
+
+.stat-number {
+  color: #FF751F;
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.stat-sep {
+  color: rgba(0, 0, 0, 0.3);
+  margin: 0 0.2rem;
+}
+
+.stat-total {
+  color: rgba(0, 0, 0, 0.5);
+}
+
+.punishment-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: linear-gradient(135deg, rgba(255, 49, 49, 0.1) 0%, rgba(255, 49, 49, 0.05) 100%);
+  border: 1.5px solid rgba(255, 49, 49, 0.3);
+  border-radius: 20px;
+  padding: 0.4rem 0.85rem;
+  animation: slideInCard 0.4s ease-out;
+
+  .punishment-icon {
+    font-size: 1.1rem;
+    transform: translateY(-1px);
+    color: #FF3131;
+  }
+
+  .punishment-count {
+    font-family: 'League Spartan', sans-serif;
+    font-weight: 800;
+    font-size: 0.95rem;
+    color: #FF3131;
+    letter-spacing: 0.5px;
+  }
+}
+
+// Card
+.card-area {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 0;
+  animation: fadeIn 0.4s ease-out;
+}
+
+.card {
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 3 / 4;
+  border-radius: 24px;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 1.25rem;
+  position: relative;
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transition: transform 0.15s ease;
+  touch-action: pan-y;
+  user-select: none;
+  will-change: transform;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+
+  &.card-exit {
+    animation: cardExit 0.15s ease-out forwards;
+  }
+
+  &.card-entering {
+    animation: fadeIn 0.4s ease-out;
+  }
+}
+
+.card-category {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.category-icon {
+  font-size: 1.3rem;
+  color: inherit;
+  transform: translateY(-2px);
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+.category-name {
+  font-family: 'League Spartan', sans-serif;
+  font-weight: 800;
+  font-size: 0.8rem;
+  color: inherit;
+  opacity: 0.7;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.card-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 0;
+}
+
+.card-text {
+  font-family: 'League Spartan', sans-serif;
+  font-weight: 800;
+  font-size: 1.55rem;
+  line-height: 1.4;
+  color: inherit;
+  text-align: center;
+  margin: 0;
+  letter-spacing: -0.5px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.card-footer-text {
+  font-family: 'League Spartan', sans-serif;
+  font-weight: 900;
+  font-size: 0.75rem;
+  letter-spacing: 3px;
+  color: inherit;
+  opacity: 0.6;
+  text-transform: uppercase;
+}
+
+.card-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  filter: brightness(0.7) saturate(1.5);
+}
+
+// Actions
+.actions {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+}
+
+.action-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1rem;
+  border: none;
+  border-radius: 16px;
+  font-family: 'League Spartan', sans-serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  letter-spacing: 0.5px;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateX(-100%);
+    transition: transform 0.4s ease;
+    z-index: 0;
+  }
+
+  span {
+    position: relative;
+    z-index: 1;
+  }
+
+  &:hover::before {
+    transform: translateX(100%);
+  }
+
+  &:active {
+    transform: scale(0.96);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+
+    &:hover::before {
+      transform: translateX(-100%);
+    }
+
+    &:active {
+      transform: scale(1);
+    }
+  }
+}
+
+// Cooldown inline display
+.cooldown-info-inline {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.4rem 0.8rem;
+  background: rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
+  min-width: fit-content;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.cooldown-text-inline {
+  font-family: 'League Spartan', sans-serif;
+  font-weight: 700;
+  font-size: 0.7rem;
+  color: rgba(0, 0, 0, 0.5);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.cooldown-timer-inline {
+  font-family: 'League Spartan', sans-serif;
+  font-weight: 800;
+  font-size: 1rem;
+  color: #FF751F;
+  line-height: 1;
+}
+
+.punishment-btn {
+  background: rgba(0, 0, 0, 0.04);
+  color: rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+
+  &:hover {
+    background: rgba(255, 49, 49, 0.1);
+    border-color: rgba(255, 49, 49, 0.3);
+    color: rgba(255, 49, 49, 0.9);
+  }
+}
+
+.next-btn {
+  background: linear-gradient(135deg, #00BCD4 0%, #0097A7 100%);
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(0, 188, 212, 0.3);
+
+  &:hover {
+    background: linear-gradient(135deg, #00ACC1 0%, #00838F 100%);
+    box-shadow: 0 12px 36px rgba(0, 188, 212, 0.4), 0 0 0 2px rgba(0, 188, 212, 0.15);
+  }
+}
+
+.btn-icon {
+  font-size: 1.2rem;
+  transform: translateY(-2px);
+}
+
+.btn-label {
+  font-weight: 800;
+}
+
+// Game Over
+.game-over {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  animation: fadeIn 0.4s ease-out;
+}
+
+.game-over-card {
+  text-align: center;
+  padding: 2.5rem 2rem;
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.03) 0%, rgba(0, 0, 0, 0.01) 100%);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 24px;
+  max-width: 340px;
+  width: 100%;
+  backdrop-filter: blur(10px);
+  animation: slideInCard 0.5s ease-out;
+
+  h2 {
+    font-family: 'League Spartan', sans-serif;
+    font-weight: 800;
+    font-size: 1.8rem;
+    color: #1a1a1a;
+    margin: 0 0 2rem;
+    background: linear-gradient(135deg, #FF751F 0%, #ff8a3d 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+.game-over-stats {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.go-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.go-stat-number {
+  font-family: 'League Spartan', sans-serif;
+  font-weight: 800;
+  font-size: 2rem;
+  color: #FF751F;
+}
+
+.go-stat-label {
+  font-family: 'League Spartan', sans-serif;
+  font-weight: 500;
+  font-size: 0.8rem;
+  color: rgba(0, 0, 0, 0.5);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.restart-btn {
+  padding: 0.9rem 2.5rem;
+  background: linear-gradient(135deg, #FF751F 0%, #ff8a3d 100%);
+  color: #000;
+  border: none;
+  border-radius: 50px;
+  font-family: 'League Spartan', sans-serif;
+  font-weight: 800;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  letter-spacing: 1px;
+  box-shadow: 0 8px 24px rgba(255, 117, 31, 0.3);
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateX(-100%);
+    transition: transform 0.4s ease;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 36px rgba(255, 117, 31, 0.4);
+
+    &::before {
+      transform: translateX(100%);
+    }
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+// Animations
+@keyframes cardExit {
+  0% {
+    opacity: 1;
+    visibility: visible;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.85) translateY(40px);
+    visibility: visible;
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    visibility: visible;
+  }
+}
+
+@keyframes slideInCard {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Desktop adaptations
+@media (min-width: 480px) {
+  .game-container {
+    padding: 1.5rem;
+    gap: 0.75rem;
+  }
+
+  .card {
+    max-width: 320px;
+  }
+}
+
+@media (min-width: 600px) {
+  .game-container {
+    padding: 2rem;
+    margin: 0 auto;
+    max-width: 400px;
+  }
+
+  .card {
+    max-width: 340px;
+    border-radius: 28px;
+    padding: 1.75rem 1.5rem;
+  }
+
+  .card-text {
+    font-size: 1.7rem;
+    line-height: 1.5;
+  }
+
+  .action-btn {
+    padding: 1rem 1.25rem;
+    font-size: 1.05rem;
+  }
+
+  .back-btn {
+    width: 48px;
+    height: 48px;
+  }
+
+  .cooldown-timer-inline {
+    font-size: 1.1rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .game-container {
+    max-width: 450px;
+    padding: 2.5rem;
+  }
+
+  .card {
+    max-width: 360px;
+    padding: 1.75rem;
+  }
+
+  .card-text {
+    font-size: 1.8rem;
+  }
+
+  .action-btn {
+    padding: 1rem;
+    font-size: 1.05rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .game-container {
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  .card {
+    max-width: 380px;
+    padding: 1.75rem;
+  }
+
+  .card-text {
+    font-size: 1.9rem;
+  }
+}
