@@ -6,9 +6,9 @@ Cilj igre je da se opustite, nasmejete i bolje upoznate kroz razgovor.
 
 ## Kako se igra
 
-- Klik na **Sledeća** daje obično pitanje.
+- Na početnoj strani izaberi kategorije ili ostavi **Everything**.
+- Klik na **Sledeća** daje novo pitanje.
 - Klik na **Kazna** daje izazov.
-- Jednom u partiji možeš da preskočiš pitanje.
-- **Special** kartice koristiš kada je tvoj potez, svaku samo jednom.
+- Neka pitanja donose bonus: možeš da ih postaviš još jednoj osobi.
 
 Idealno za žurke, druženja i večeri kada želite dobru energiju i još bolje priče.

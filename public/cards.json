@@ -1,34 +1,11 @@
 {
   "categories": [
     {
-      "id": "deep",
-      "name": "Deep",
-      "color": "#A6A6A6",
-      "textColor": "#000000",
-      "icon": null,
+      "id": "most",
+      "name": "Who's most likely to",
+      "color": "#FFC58A",
       "cards": [
-        "Kada si poslednji put plakao i zašto?",
-        "Šta bi voleo da tvoji roditelji bolje razumeju kod tebe?",
-        "Da li misliš da si dobra osoba? Zašto?",
-        "Koja je tvoja najveća nesigurnost?",
-        "Ko te najviše povredio u životu? Kako?",
-        "Kada si poslednji put bio iskreno ponosan na sebe?",
         "Koga najviše voliš u prostoriji?",
-        "Šta si poslednje slagao?",
-        "Šta te najviše boli iz detinjstva, a i dalje utiče na tebe?",
-        "Koje je poslednje izvinjenje koje si dao?",
-        "Šta je najgora stvar koju si uradio nekome?"
-      ]
-    },
-    {
-      "id": "akward",
-      "name": "Akward",
-      "color": "#7ED957",
-      "textColor": "#000000",
-      "icon": null,
-      "cards": [
-        "Da li te je nekad odbio dečko/devojka? Kako?",
-        "Da li si ikada slagao da si zauzet da bi izbegao nekoga?",
         "Ko ima najčudniji stil oblačenja?",
         "Ko ima najgori humor?",
         "Ko najviše laže?",
@@ -38,6 +15,40 @@
         "Kome ne bi rekao tajnu?",
         "Da moraš da poljubiš nekog ovde – ko bi to bio?",
         "Ko ovde ima najgori ukus za partnere?",
+        "Ko ti je ovde najviše pomogao u životu?",
+        "Ko te ovde najbolje poznaje?",
+        "Ko ti najviše veruje?",
+        "Kome najviše veruješ?",
+        "Ko je najodaniji?",
+        "Sa kim odavde misliš da ćeš najduže ostati u kontaktu?",
+        "Ko je najdobrodušnija osoba u prostoriji?",
+        "Ko ti je ovde fizički najprivlačniji?"
+      ]
+    },
+    {
+      "id": "deep",
+      "name": "Deep",
+      "color": "#8FDDD0",
+      "cards": [
+        "Kada si poslednji put plakao i zašto?",
+        "Šta bi voleo da tvoji roditelji bolje razumeju kod tebe?",
+        "Da li misliš da si dobra osoba? Zašto?",
+        "Koja je tvoja najveća nesigurnost?",
+        "Ko te najviše povredio u životu? Kako?",
+        "Kada si poslednji put bio iskreno ponosan na sebe?",
+        "Šta si poslednje slagao?",
+        "Šta te najviše boli iz detinjstva, a i dalje utiče na tebe?",
+        "Koje je poslednje izvinjenje koje si dao?",
+        "Šta je najgora stvar koju si uradio nekome?"
+      ]
+    },
+    {
+      "id": "awkward",
+      "name": "Awkward",
+      "color": "#B9E28C",
+      "cards": [
+        "Da li te je nekad odbio dečko/devojka? Kako?",
+        "Da li si ikada slagao da si zauzet da bi izbegao nekoga?",
         "Da li imaš tajnu o nekome ovde?",
         "Šta si poslednje kucao u ChatGPT?"
       ]
@@ -45,9 +56,7 @@
     {
       "id": "childhood",
       "name": "Childhood",
-      "color": "#ECC1D8",
-      "textColor": "#000000",
-      "icon": null,
+      "color": "#F7B2D4",
       "cards": [
         "Šta si želeo da budeš kad porasteš?",
         "Najgluplja stvar u koju si verovao kao mali?",
@@ -59,32 +68,21 @@
     {
       "id": "friendship",
       "name": "Friendship",
-      "color": "#38B6FF",
-      "textColor": "#000000",
-      "icon": null,
+      "color": "#92CBFF",
       "cards": [
-        "Ko ti je ovde najviše pomogao u životu?",
         "Najveća svađa koju si imao sa nekim ovde?",
-        "Ko te ovde najbolje poznaje?",
-        "Ko ti najviše veruje?",
-        "Kome najviše veruješ?",
-        "Ko je najodaniji?",
         "Nabroj 3 stvari koje su ti najbitnije kod prijateljstva.",
         "Šta je najlepše što ti je neko uradio u poslednjih mesec dana?",
         "Da li si nekada izdao prijatelja zbog ljubavi?",
         "Koja je presudna osobina zbog koje bi prestao da se družiš sa nekim?",
-        "Sa kim odavde misliš da ćeš najduže ostati u kontaktu?",
         "Da li si nekoga izbacio iz svog života, a da ti nedostaje?",
-        "Šta bi voleo da ljudi više cene kod tebe?",
-        "Ko je najdobrodušnija osoba u prostoriji?"
+        "Šta bi voleo da ljudi više cene kod tebe?"
       ]
     },
     {
       "id": "romance",
       "name": "Romance",
-      "color": "#FF3131",
-      "textColor": "#000000",
-      "icon": null,
+      "color": "#FF9E9E",
       "cards": [
         "Koliki je tvoj kiss count?",
         "Kada si se poslednji put poljubio sa nekim?",
@@ -95,7 +93,6 @@
         "U koga si najviše bio zaljubljen do sada?",
         "Da li si ikada varao ili bio prevaren?",
         "Da li si nekada muvao nekog ko je zauzet?",
-        "Ko ti je ovde fizički najprivlačniji?",
         "Da li si ikada imao osećanja prema dvoje ljudi u isto vreme?",
         "Najčudnija stvar koja ti se svidela kod neke osobe?",
         "Da li bi bio sa nekim ko je stariji/mlađi 10+ godina?",
@@ -105,30 +102,9 @@
       ]
     },
     {
-      "id": "special",
-      "name": "Special",
-      "color": "#FF751F",
-      "textColor": "#FFFFFF",
-      "icon": "star",
-      "cards": [
-        "Iskoristi ovu kartu da prebaciš pitanje na bilo koga u prostoriji.",
-        "Iskoristi ovu kartu da svi moraju da odgovore na tvoje pitanje.",
-        "Iskoristi ovu kartu da postaviš sopstveno pitanje bilo kome.",
-        "Iskoristi ovu kartu da preskočiš pitanje bez kazne.",
-        "Iskoristi ovu kartu da sortiraš prve tri sledeće karte u špilu.",
-        "Iskoristi ovu kartu da prebaciš pitanje na bilo koga u prostoriji.",
-        "Iskoristi ovu kartu da svi moraju da odgovore na tvoje pitanje.",
-        "Iskoristi ovu kartu da postaviš sopstveno pitanje bilo kome.",
-        "Iskoristi ovu kartu da preskočiš pitanje bez kazne.",
-        "Iskoristi ovu kartu da sortiraš prve tri sledeće karte u špilu."
-      ]
-    },
-    {
       "id": "challenge",
       "name": "Challenge",
-      "color": "#CB6CE6",
-      "textColor": "#FFFFFF",
-      "icon": "skull",
+      "color": "#E88BE8",
       "cards": [
         "Pokaži poslednje 3 slike iz galerije.",
         "Nazovi nekog i reci mu da ga voliš.",

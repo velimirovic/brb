@@ -1,4 +1,12 @@
-@import url('https://fonts.googleapis.com/css2?family=League+Spartan:wght@500;700;800;900&display=swap');
+:root {
+  --bg: #101014;
+  --surface: #1a1a21;
+  --surface-on: #2a2a35;
+  --line: #2c2c36;
+  --text: #f4f4f6;
+  --muted: #8e8e9c;
+  --accent: #b9a8ff;
+}
 
 *, *::before, *::after {
   box-sizing: border-box;
@@ -9,20 +17,12 @@
 html, body {
   width: 100%;
   min-height: 100dvh;
-  background: #f8f8f8;
-  color: #1a1a1a;
-  font-family: 'League Spartan', sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Space Grotesk', sans-serif;
+  -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
-}
-
-body {
-  background: #f8f8f8;
-  background-image:
-    radial-gradient(ellipse at 20% 50%, rgba(255, 117, 31, 0.06) 0%, transparent 50%),
-    radial-gradient(ellipse at 80% 20%, rgba(203, 108, 230, 0.05) 0%, transparent 50%);
 }
 
 a {
@@ -31,29 +31,21 @@ a {
 }
 
 button {
-  font-family: 'League Spartan', sans-serif;
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
 }
 
-// Material Icons
-.material-icons {
-  font-family: 'Material Icons';
-  font-weight: normal;
-  font-style: normal;
-  font-size: 24px;
-  display: inline-block;
-  line-height: 1;
-  text-transform: none;
-  letter-spacing: normal;
-  word-wrap: normal;
-  white-space: nowrap;
-  direction: ltr;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-  -moz-osx-font-smoothing: grayscale;
-  font-feature-settings: 'liga';
-}
+// Logo isečen na sama slova i invertovan u belo
+.logo {
+  width: 190px;
+  aspect-ratio: 1208 / 567;
+  overflow: hidden;
 
-::selection {
-  background: rgba(255, 117, 31, 0.3);
-  color: #fff;
+  img {
+    display: block;
+    width: 116.56%;
+    margin: -8.11% 0 0 -8.28%;
+    filter: invert(1);
+  }
 }

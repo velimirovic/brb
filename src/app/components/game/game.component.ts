@@ -19,12 +19,13 @@ export class GameComponent implements OnInit, OnDestroy {
   totalCards = 0;
   punishments = 0;
   gameOver = false;
-  cardAnimating = false;
+  cardEntering = false;
   swipeDirection: 'left' | 'right' | null = null;
 
   // Cooldown
   canClickButton = true;
   cooldownSeconds = 0;
+  readonly cooldownDuration = 3;
   private cooldownInterval: any;
 
   // Audio
@@ -53,18 +54,9 @@ export class GameComponent implements OnInit, OnDestroy {
           return;
         }
         
-        // Ako postoji prethodna kartice i treba animacija
-        if (card && this.currentCard) {
-          this.cardAnimating = true;
-          setTimeout(() => {
-            this.currentCard = card;
-            this.cardAnimating = false;
-          }, 20);
-        } else {
-          // Početna kartice ili nakon resetovanja
-          this.currentCard = card;
-          this.cardAnimating = false;
-        }
+        // Nova karta se okreće ka igraču (osim prve)
+        this.cardEntering = !!(card && this.currentCard);
+        this.currentCard = card;
       }),
       this.gameService.getCardsRemaining().subscribe(n => this.cardsRemaining = n),
       this.gameService.getTotalCards().subscribe(n => this.totalCards = n),
@@ -102,13 +94,14 @@ export class GameComponent implements OnInit, OnDestroy {
     if (this.swipeDirection) {
       const direction = this.swipeDirection;
       this.swipeDirection = null;
-      this.cardAnimating = false;
       
       if (direction === 'right') {
         this.gameService.nextCard();
       } else if (direction === 'left') {
         this.gameService.punishment();
       }
+    } else {
+      this.cardEntering = false;
     }
   }
 
@@ -158,7 +151,7 @@ export class GameComponent implements OnInit, OnDestroy {
 
   private startCooldown(): void {
     this.canClickButton = false;
-    this.cooldownSeconds = 5;
+    this.cooldownSeconds = this.cooldownDuration;
 
     if (this.cooldownInterval) {
       clearInterval(this.cooldownInterval);

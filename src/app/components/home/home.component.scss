@@ -1,251 +1,103 @@
 :host {
   display: block;
-  width: 100%;
-  height: 100%;
 }
 
-.home-container {
+.home {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-height: 100dvh;
-  padding: 2rem 1.5rem;
-  gap: 3rem;
-  position: relative;
-}
-
-.logo-section {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0;
-  animation: fadeInUp 0.8s ease-out;
-  margin: 0 auto;
-}
-
-.logo-svg {
-  width: min(300px, 85vw);
-  height: auto;
-  max-height: 200px;
-  filter: drop-shadow(0 10px 30px rgba(255, 117, 31, 0.15));
-}
-
-.logo-main {
-  width: min(280px, 80vw);
-  height: auto;
-  max-height: 120px;
-  object-fit: contain;
-  filter: drop-shadow(0 8px 25px rgba(0, 0, 0, 0.3));
-}
-
-.logo-primary {
-  animation: slideInTop 0.7s ease-out;
-}
-
-.logo-secondary {
-  animation: slideInTop 0.7s ease-out 0.15s both;
-  margin-top: -2.5rem;
-  position: relative;
-  z-index: 1;
-}
-
-.rules-section {
+  gap: 16px;
   max-width: 420px;
-  width: 100%;
-  padding: 1rem 1.25rem;
-  background: linear-gradient(135deg, rgba(0, 188, 212, 0.08) 0%, rgba(0, 188, 212, 0.04) 100%);
-  border: 1px solid rgba(0, 188, 212, 0.2);
-  border-radius: 16px;
-  animation: fadeInUp 0.8s ease-out 0.1s both;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: 28px 22px 16px;
 }
 
-.rules-title {
-  font-family: 'League Spartan', sans-serif;
-  font-weight: 800;
-  font-size: 1.1rem;
-  color: #00BCD4;
-  margin: 0 0 0.8rem;
-  text-align: center;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
-
-.rules-content {
+.intro {
   display: flex;
   flex-direction: column;
-  gap: 0.8rem;
-}
-
-.rules-text {
-  font-family: 'League Spartan', sans-serif;
-  font-weight: 500;
-  font-size: 1rem;
-  line-height: 1.55;
-  color: rgba(0, 0, 0, 0.7);
-  margin: 0;
-  text-align: center;
-
-  strong {
-    font-weight: 700;
-    color: #00BCD4;
-  }
-}
-
-.start-btn {
-  display: flex;
   align-items: center;
-  gap: 0.75rem;
-  padding: 1.1rem 3.5rem;
-  background: linear-gradient(135deg, #00BCD4 0%, #0097A7 100%);
-  color: #fff;
-  border: none;
-  border-radius: 50px;
-  font-family: 'League Spartan', sans-serif;
-  font-size: 1.4rem;
-  font-weight: 800;
-  letter-spacing: 3px;
-  cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  animation: fadeInUp 0.8s ease-out 0.2s both;
-  text-transform: uppercase;
-  position: relative;
-  overflow: hidden;
-  box-shadow: 0 10px 30px rgba(0, 188, 212, 0.3);
+  gap: 10px;
 
-  &::before {
+  h1 {
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--muted);
+  }
+}
+
+.everything {
+  min-height: 60px;
+  border: 2px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 20px;
+  font-weight: 700;
+
+  &.on {
+    border-color: var(--accent);
+    background: var(--surface-on);
+  }
+}
+
+.categories {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.category {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 104px;
+  padding: 14px;
+  border: 2px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  color: var(--cat);
+  font-size: 17px;
+  font-weight: 700;
+  text-align: left;
+
+  &.on {
+    border-color: var(--cat);
+    background: var(--surface-on);
+  }
+}
+
+.mark {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--cat);
+  border-radius: 50%;
+
+  .checked &::after {
     content: '';
-    position: absolute;
-    inset: 0;
-    background: rgba(255, 255, 255, 0.15);
-    transform: translateX(-100%);
-    transition: transform 0.4s ease;
-    z-index: 0;
-  }
-
-  span {
-    position: relative;
-    z-index: 1;
-  }
-
-  &:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 15px 40px rgba(0, 188, 212, 0.4);
-
-    &::before {
-      transform: translateX(100%);
-    }
-  }
-
-  &:active {
-    transform: translateY(0);
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--cat);
   }
 }
 
-.start-arrow {
-  font-size: 1.4rem;
-  transition: transform 0.3s ease;
-  transform: translateY(-2px);
-
-  .start-btn:hover & {
-    transform: translateX(4px) translateY(-2px);
-  }
+.start {
+  margin-top: auto;
+  min-height: 60px;
+  border: 0;
+  border-radius: 30px;
+  background: var(--accent);
+  color: var(--bg);
+  font-size: 19px;
+  font-weight: 700;
 }
 
-.author-link {
-  position: absolute;
-  bottom: 1.5rem;
-  color: rgba(0, 0, 0, 0.4);
-  text-decoration: none;
-  font-family: 'League Spartan', sans-serif;
-  font-size: 0.8rem;
-  font-weight: 500;
-  letter-spacing: 1px;
-  transition: all 0.3s ease;
-
-  &:hover {
-    color: rgba(0, 0, 0, 0.7);
-  }
-}
-
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes slideInTop {
-  from {
-    opacity: 0;
-    transform: translateY(-20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@media (min-width: 600px) {
-  .home-container {
-    gap: 4rem;
-    padding: 2rem;
-  }
-
-  .logo-main {
-    width: min(350px, 90vw);
-  }
-
-  .rules-section {
-    padding: 1.75rem;
-  }
-
-  .rules-title {
-    font-size: 1.4rem;
-  }
-
-  .rules-text {
-    font-size: 1rem;
-  }
-
-  .start-btn {
-    padding: 1.2rem 4rem;
-    font-size: 1.5rem;
-  }
-}
-
-@media (min-width: 768px) {
-  .home-container {
-    gap: 5rem;
-  }
-
-  .logo-main {
-    width: min(400px, 95vw);
-    max-height: 250px;
-  }
-
-  .rules-section {
-    padding: 2rem;
-    max-width: 600px;
-  }
-
-  .rules-title {
-    font-size: 1.5rem;
-    margin-bottom: 1.2rem;
-  }
-
-  .rules-text {
-    font-size: 1.05rem;
-    line-height: 1.7;
-  }
-
-  .start-btn {
-    padding: 1.3rem 4.5rem;
-    font-size: 1.6rem;
-    letter-spacing: 4px;
-  }
+.author {
+  align-self: center;
+  color: var(--muted);
+  font-size: 12px;
 }

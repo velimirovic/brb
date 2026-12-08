@@ -1,84 +1,50 @@
-<div class="game-container">
-  <!-- Header -->
-  <div class="game-header">
-    <button class="back-btn" (click)="onRestart()">
-      <span class="back-text">Reset</span>
+<div class="game">
+  <header class="top">
+    <button type="button" class="pill" (click)="onRestart()">Nazad</button>
+    <div class="logo"><img src="BRB_transparent.png" alt="BRB – Be Real Bro" /></div>
+    <button type="button" class="pill sound" (click)="toggleMute()" [attr.aria-label]="isMuted ? 'Uključi zvuk' : 'Isključi zvuk'">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 9v6h4l5 4V5L8 9H4z" />
+        <path *ngIf="!isMuted" d="M16 9a4 4 0 010 6" />
+        <path *ngIf="isMuted" d="M16 9l5 6M21 9l-5 6" />
+      </svg>
     </button>
-    <!-- Cooldown display -->
-    <div class="cooldown-info-inline" *ngIf="!canClickButton">
-      <span class="cooldown-text-inline">Čekaj</span>
-      <span class="cooldown-timer-inline">{{ cooldownSeconds }}s</span>
-    </div>
-    <button class="mute-btn" (click)="toggleMute()" [class.muted]="isMuted" title="Toggle sound">
-      <span class="material-icons">{{ isMuted ? 'volume_off' : 'volume_up' }}</span>
-    </button>
-    <div class="punishment-badge" *ngIf="punishments > 0">
-      <span class="punishment-icon">☠</span>
-      <span class="punishment-count">{{ punishments }}</span>
-    </div>
-  </div>
+  </header>
 
-  <!-- Progress bar -->
-  <!-- Removed per user request -->
-
-  <!-- Card area -->
-  <div class="card-area" *ngIf="!gameOver">
-    <div
+  <ng-container *ngIf="!gameOver && currentCard">
+    <main
       class="card"
-      [class.card-exit]="swipeDirection"
-      [class.card-entering]="cardAnimating"
-      [style.background-color]="currentCard.color"
-      [style.color]="currentCard.textColor"
+      [class.punishment]="currentCard.category === 'challenge'"
+      [class.flip-out]="swipeDirection"
+      [class.flip-in]="cardEntering"
       (animationend)="onCardAnimationEnd()"
-      *ngIf="currentCard"
     >
-      <!-- Category badge -->
-      <div class="card-category">
-        <span class="material-icons category-icon" *ngIf="currentCard.icon === 'star'">star</span>
-        <span class="category-icon" *ngIf="currentCard.icon === 'skull'">☠</span>
-        <span class="category-name">{{ currentCard.categoryName }}</span>
-      </div>
+      <svg class="fold" width="72" height="72" viewBox="0 0 72 72" aria-hidden="true">
+        <path class="cut" d="M0 0H72V72Z" />
+        <path d="M0 0L72 72H16Q0 72 0 56Z" [attr.fill]="currentCard.color" />
+      </svg>
+      <span class="category">{{ currentCard.category === 'challenge' ? 'Kazna' : currentCard.categoryName }}</span>
+      <p class="question">{{ currentCard.text }}</p>
+      <span class="brand">Be Real Bro</span>
+    </main>
 
-      <!-- Card text -->
-      <div class="card-content">
-        <p class="card-text">{{ currentCard.text }}</p>
-      </div>
-
-      <!-- Card footer -->
-      <div class="card-footer">
-        <div class="card-footer-text">BE REAL BRO</div>
-        <div class="card-dot" [style.background-color]="currentCard.color"></div>
-      </div>
+    <div class="bonus" role="status" *ngIf="currentCard.bonus">
+      <strong>Bonus: pitaj još jednog</strong>
+      <span>Imaš pravo da ovo pitanje postaviš još jednoj osobi.</span>
     </div>
-  </div>
 
-  <!-- Game over -->
-  <div class="game-over" *ngIf="gameOver">
-    <div class="game-over-card">
-      <h2>Igra je završena!</h2>
-      <div class="game-over-stats">
-        <div class="go-stat">
-          <span class="go-stat-number">{{ totalCards }}</span>
-          <span class="go-stat-label">Ukupno kartica</span>
-        </div>
-        <div class="go-stat">
-          <span class="go-stat-number">{{ punishments }}</span>
-          <span class="go-stat-label">Kazni</span>
-        </div>
-      </div>
-      <button class="restart-btn" (click)="onRestart()">Igraj ponovo</button>
+    <div class="actions">
+      <button type="button" class="punish" (click)="onPunishment()" [disabled]="!canClickButton">Kazna</button>
+      <button type="button" class="next" (click)="onNext()" [disabled]="!canClickButton">
+        <span class="fill" aria-hidden="true" *ngIf="!canClickButton" [style.animation-duration.s]="cooldownDuration"></span>
+        <span class="label">Sledeća<ng-container *ngIf="!canClickButton"> · {{ cooldownSeconds }}</ng-container></span>
+      </button>
     </div>
-  </div>
+  </ng-container>
 
-  <!-- Action buttons -->
-  <div class="actions" *ngIf="!gameOver">
-    <button class="action-btn punishment-btn" (click)="onPunishment()" [disabled]="!canClickButton">
-      <span class="btn-icon">☠</span>
-      <span class="btn-label">Kazna</span>
-    </button>
-    <button class="action-btn next-btn" (click)="onNext()" [disabled]="!canClickButton">
-      <span class="btn-label">Sledeća</span>
-      <span class="material-icons btn-icon">arrow_forward</span>
-    </button>
-  </div>
+  <main class="card over" *ngIf="gameOver">
+    <h2>Igra je završena!</h2>
+    <p>Ukupno kartica: {{ totalCards }}<br />Kazni: {{ punishments }}</p>
+    <button type="button" class="again" (click)="onRestart()">Igraj ponovo</button>
+  </main>
 </div>

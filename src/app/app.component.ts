@@ -3,14 +3,14 @@ import { CommonModule } from '@angular/common';
 import { HomeComponent } from './components/home/home.component';
 import { GameComponent } from './components/game/game.component';
 import { GameService } from './services/game.service';
-import { CardsData } from './models/card.model';
+import { CardsData, Category } from './models/card.model';
 
 @Component({
   selector: 'app-root',
   standalone: true,
   imports: [CommonModule, HomeComponent, GameComponent],
   template: `
-    <app-home *ngIf="screen === 'home'" (startGame)="onStartGame()"></app-home>
+    <app-home *ngIf="screen === 'home'" [categories]="categories" (startGame)="onStartGame()"></app-home>
     <app-game *ngIf="screen === 'game'" (goHome)="onGoHome()"></app-game>
   `,
   styles: [`
@@ -26,6 +26,11 @@ export class AppComponent implements OnInit {
   private cardsData: CardsData | null = null;
 
   constructor(private gameService: GameService) {}
+
+  get categories(): Category[] {
+    // Challenge se dobija samo kao kazna, pa se ne bira
+    return this.cardsData?.categories.filter(c => c.id !== 'challenge') ?? [];
+  }
 
   ngOnInit(): void {
     this.gameService.loadCards().subscribe(data => {

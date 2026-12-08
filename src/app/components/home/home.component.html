@@ -1,26 +1,32 @@
-<div class="home-container">
-  <div class="logo-section">
-    <img src="BRB_transparent.png" alt="BRB" class="logo-main logo-primary" />
-    <img src="BeRealBro_transparent.png" alt="Be Real Bro" class="logo-main logo-secondary" />
-  </div>
+<div class="home">
+  <header class="intro">
+    <div class="logo"><img src="BRB_transparent.png" alt="BRB – Be Real Bro" /></div>
+    <h1>Koliko si iskren večeras?</h1>
+  </header>
 
-  <div class="rules-section">
-    <h2 class="rules-title">Pravila Igre</h2>
-    <div class="rules-content">
-      <p class="rules-text">
-        <strong>Koliko si iskren?</strong><br>
-        Jednom u igri možeš preskočiti pitanje uz <strong>"Kazna"</strong>.<br>
-        Specijalne kartice koristi kad je tvoj potez – svaku samo jednom.
-      </p>
-    </div>
-  </div>
-
-  <button class="start-btn" (click)="onStart()">
-    <span class="start-text">START</span>
-    <span class="material-icons start-arrow">arrow_forward</span>
+  <button type="button" class="everything" [class.on]="everything" [attr.aria-pressed]="everything" (click)="pickEverything()">
+    Everything
   </button>
 
-  <a href="https://velimirovic.github.io/portfolio" target="_blank" rel="noopener" class="author-link">
+  <div class="categories">
+    <button
+      type="button"
+      class="category"
+      *ngFor="let c of categories"
+      [class.on]="isPicked(c.id)"
+      [class.checked]="everything || isPicked(c.id)"
+      [attr.aria-pressed]="isPicked(c.id)"
+      [style.--cat]="c.color"
+      (click)="toggle(c.id)"
+    >
+      <span class="mark" aria-hidden="true"></span>
+      <span>{{ c.name }}</span>
+    </button>
+  </div>
+
+  <button type="button" class="start" (click)="onStart()">Kreni</button>
+
+  <a href="https://velimirovic.github.io/portfolio" target="_blank" rel="noopener" class="author">
     Made by Marko Velimirović
   </a>
 </div>

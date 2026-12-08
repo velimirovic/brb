@@ -3,10 +3,16 @@ import { HttpClient } from '@angular/common/http';
 import { Card, CardsData } from '../models/card.model';
 import { BehaviorSubject, Observable } from 'rxjs';
 
+// Šansa da pitanje dobije bonus "pitaj još jednu osobu" (0 = nikad, 1 = uvek)
+const BONUS_CHANCE = 0.15;
+
 @Injectable({
   providedIn: 'root'
 })
 export class GameService {
+  /** Izabrane kategorije; prazan niz znači "Everything". */
+  selectedCategories: string[] = [];
+
   private allCards: Card[] = [];
   private allChallengeCards: Card[] = [];
   private deck: Card[] = [];
@@ -36,15 +42,14 @@ export class GameService {
           category: cat.id,
           categoryName: cat.name,
           color: cat.color,
-          textColor: cat.textColor,
-          icon: cat.icon
+          bonus: false
         };
         
         // Spremi Challenge kartice odvojeno, ne uključuj ih u običan deck
         if (cat.id === 'challenge') {
           this.allChallengeCards.push(card);
-        } else {
-          // Sve ostale kartice ide u običan deck
+        } else if (this.selectedCategories.length === 0 || this.selectedCategories.includes(cat.id)) {
+          // U špil idu samo izabrane kategorije
           this.allCards.push(card);
         }
       });
@@ -71,7 +76,7 @@ export class GameService {
 
     const card = this.deck.pop()!;
     this.usedCards.push(card);
-    this.currentCard$.next(card);
+    this.currentCard$.next({ ...card, bonus: Math.random() < BONUS_CHANCE });
     this.cardsRemaining$.next(this.deck.length);
   }
 

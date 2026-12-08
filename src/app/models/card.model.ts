@@ -3,16 +3,13 @@ export interface Card {
   category: string;
   categoryName: string;
   color: string;
-  textColor: string;
-  icon: string | null;
+  bonus: boolean;
 }
 
 export interface Category {
   id: string;
   name: string;
   color: string;
-  textColor: string;
-  icon: string | null;
   cards: string[];
 }
 
