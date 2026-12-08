@@ -3,14 +3,12 @@ import { HttpClient } from '@angular/common/http';
 import { Bonus, Card, CardsData } from '../models/card.model';
 import { BehaviorSubject, Observable } from 'rxjs';
 
-// Šansa da pitanje dobije neki od bonusa (0 = nikad, 1 = uvek)
-const BONUS_CHANCE = 0.2;
-
+// chance = procenat karata; zbir (27) je ukupna šansa da karta dobije bonus
 const BONUSES: Bonus[] = [
-  { title: 'Pitaj još jednog', text: 'Imaš pravo da ovo pitanje postaviš još jednoj osobi.' },
-  { title: 'Prebaci', text: 'Ne moraš da odgovoriš, prebaci pitanje na koga želiš.' },
-  { title: 'Svi odgovaraju', text: 'Na ovo pitanje odgovaraju svi, redom.' },
-  { title: 'Tvoje pitanje', text: 'Kada odgovoriš, postavi bilo kome pitanje koje želiš.' }
+  { title: 'Pitaj još jednog', text: 'Imaš pravo da ovo pitanje postaviš još jednoj osobi.', chance: 10 },
+  { title: 'Prebaci', text: 'Ne moraš da odgovoriš, prebaci pitanje na koga želiš.', chance: 7 },
+  { title: 'Svi odgovaraju', text: 'Na ovo pitanje odgovaraju svi, redom.', chance: 4 },
+  { title: 'Tvoje pitanje', text: 'Kada odgovoriš, postavi bilo kome pitanje koje želiš.', chance: 6 }
 ];
 
 @Injectable({
@@ -83,9 +81,7 @@ export class GameService {
 
     const card = this.deck.pop()!;
     this.usedCards.push(card);
-    const bonus = Math.random() < BONUS_CHANCE
-      ? BONUSES[Math.floor(Math.random() * BONUSES.length)]
-      : null;
+    const bonus = this.pickBonus();
     this.currentCard$.next({ ...card, bonus });
     this.cardsRemaining$.next(this.deck.length);
   }
@@ -127,6 +123,15 @@ export class GameService {
 
   getGameOver(): Observable<boolean> {
     return this.gameOver$.asObservable();
+  }
+
+  private pickBonus(): Bonus | null {
+    let roll = Math.random() * 100;
+    for (const bonus of BONUSES) {
+      if (roll < bonus.chance) return bonus;
+      roll -= bonus.chance;
+    }
+    return null;
   }
 
   private shuffle(array: Card[]): Card[] {

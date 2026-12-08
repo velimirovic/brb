@@ -1,6 +1,8 @@
 export interface Bonus {
   title: string;
   text: string;
+  /** Procenat svih karata koje dobiju ovaj bonus */
+  chance: number;
 }
 
 export interface Card {
