@@ -14,9 +14,14 @@
 }
 
 .top {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr; // logo ostaje tačno u sredini
+  justify-items: start;
   align-items: center;
+
+  .sound {
+    justify-self: end;
+  }
 
   .logo {
     width: 84px;

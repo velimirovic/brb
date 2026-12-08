@@ -29,8 +29,8 @@
     </main>
 
     <div class="bonus" role="status" *ngIf="currentCard.bonus">
-      <strong>Bonus: pitaj još jednog</strong>
-      <span>Imaš pravo da ovo pitanje postaviš još jednoj osobi.</span>
+      <strong>Bonus: {{ currentCard.bonus.title }}</strong>
+      <span>{{ currentCard.bonus.text }}</span>
     </div>
 
     <div class="actions">

@@ -17,22 +17,27 @@ export class HomeComponent {
   constructor(private gameService: GameService) {}
 
   get everything(): boolean {
-    return this.gameService.selectedCategories.length === 0;
+    return this.gameService.selectedCategories === null;
   }
 
-  isPicked(id: string): boolean {
-    return this.gameService.selectedCategories.includes(id);
+  get questionCount(): number {
+    return this.categories
+      .filter(c => this.isChecked(c.id))
+      .reduce((sum, c) => sum + c.cards.length, 0);
   }
 
-  pickEverything(): void {
-    this.gameService.selectedCategories = [];
+  isChecked(id: string): boolean {
+    return this.gameService.selectedCategories?.includes(id) ?? true;
+  }
+
+  toggleEverything(): void {
+    this.gameService.selectedCategories = this.everything ? [] : null;
   }
 
   toggle(id: string): void {
-    const selected = this.gameService.selectedCategories;
-    const next = this.isPicked(id) ? selected.filter(x => x !== id) : [...selected, id];
-    // Sve pojedinačno izabrane isto što i Everything
-    this.gameService.selectedCategories = next.length === this.categories.length ? [] : next;
+    const checked = this.categories.map(c => c.id).filter(x => this.isChecked(x));
+    const next = checked.includes(id) ? checked.filter(x => x !== id) : [...checked, id];
+    this.gameService.selectedCategories = next.length === this.categories.length ? null : next;
   }
 
   onStart(): void {

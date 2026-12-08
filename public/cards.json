@@ -5,24 +5,30 @@
       "name": "Who's most likely to",
       "color": "#FFC58A",
       "cards": [
-        "Koga najviše voliš u prostoriji?",
-        "Ko ima najčudniji stil oblačenja?",
-        "Ko ima najgori humor?",
-        "Ko najviše laže?",
-        "Ko bi te prvi izdao?",
-        "Ko je najlošiji u krevetu?",
-        "Ko ima najveći body count?",
-        "Kome ne bi rekao tajnu?",
-        "Da moraš da poljubiš nekog ovde – ko bi to bio?",
-        "Ko ovde ima najgori ukus za partnere?",
-        "Ko ti je ovde najviše pomogao u životu?",
-        "Ko te ovde najbolje poznaje?",
-        "Ko ti najviše veruje?",
-        "Kome najviše veruješ?",
-        "Ko je najodaniji?",
+        "Koga u ovoj prostoriji najviše voliš?",
+        "Ko od nas ima najčudniji stil oblačenja?",
+        "Ko od nas ima najgori smisao za humor?",
+        "Ko od nas najviše laže?",
+        "Ko bi te od nas prvi izdao?",
+        "Šta misliš, ko je od nas najlošiji u krevetu?",
+        "Šta misliš, ko od nas ima najveći body count?",
+        "Kome od nas nikada ne bi poverio tajnu?",
+        "Da moraš da poljubiš nekoga odavde, koga bi izabrao?",
+        "Ko od nas ima najgori ukus kada su partneri u pitanju?",
+        "Ko te od nas najbolje poznaje?",
+        "Šta misliš, ko ti od nas najviše veruje?",
+        "Kome od nas najviše veruješ?",
+        "Ko je od nas najodaniji prijatelj?",
         "Sa kim odavde misliš da ćeš najduže ostati u kontaktu?",
-        "Ko je najdobrodušnija osoba u prostoriji?",
-        "Ko ti je ovde fizički najprivlačniji?"
+        "Ko je najdobrodušnija osoba u ovoj prostoriji?",
+        "Ko ti je od nas fizički najprivlačniji?",
+        "Ko bi se od nas prvi vratio bivšoj osobi?",
+        "Ko od nas uvek kasni?",
+        "Ko od nas najviše drami?",
+        "Koga bi od nas zvao u tri ujutru kada si u problemu?",
+        "Ko bi od nas prvi prevario partnera?",
+        "Ko je od nas najveći red flag?",
+        "Ko od nas najviše ogovara?"
       ]
     },
     {
@@ -30,16 +36,22 @@
       "name": "Deep",
       "color": "#8FDDD0",
       "cards": [
-        "Kada si poslednji put plakao i zašto?",
-        "Šta bi voleo da tvoji roditelji bolje razumeju kod tebe?",
-        "Da li misliš da si dobra osoba? Zašto?",
-        "Koja je tvoja najveća nesigurnost?",
-        "Ko te najviše povredio u životu? Kako?",
+        "Kada si poslednji put plakao i zbog čega?",
+        "Da li misliš da si dobra osoba i zašto?",
+        "Ko te je najviše povredio u životu i na koji način?",
         "Kada si poslednji put bio iskreno ponosan na sebe?",
-        "Šta si poslednje slagao?",
-        "Šta te najviše boli iz detinjstva, a i dalje utiče na tebe?",
-        "Koje je poslednje izvinjenje koje si dao?",
-        "Šta je najgora stvar koju si uradio nekome?"
+        "Šta si poslednje slagao i kome?",
+        "Kome si se poslednji put izvinio i zbog čega?",
+        "Koja je najgora stvar koju si nekome uradio?",
+        "Čega se najviše plašiš kada razmišljaš o budućnosti?",
+        "Šta nikada nikome nisi rekao?",
+        "Kada si se poslednji put osećao usamljeno?",
+        "Sa kim bi voleo da možeš još samo jednom da popričaš?",
+        "Ko te je razočarao, a da mu to nikada nisi rekao?",
+        "Šta misliš da ljudi najviše pogrešno shvataju o tebi?",
+        "Za šta si najzahvalniji, a retko to kažeš?",
+        "Koji trenutak u životu te je najviše promenio?",
+        "Šta bi voleo da te neko češće pita?"
       ]
     },
     {
@@ -47,22 +59,13 @@
       "name": "Awkward",
       "color": "#B9E28C",
       "cards": [
-        "Da li te je nekad odbio dečko/devojka? Kako?",
-        "Da li si ikada slagao da si zauzet da bi izbegao nekoga?",
-        "Da li imaš tajnu o nekome ovde?",
-        "Šta si poslednje kucao u ChatGPT?"
-      ]
-    },
-    {
-      "id": "childhood",
-      "name": "Childhood",
-      "color": "#F7B2D4",
-      "cards": [
-        "Šta si želeo da budeš kad porasteš?",
-        "Najgluplja stvar u koju si verovao kao mali?",
-        "Najveća kazna koju si dobio od roditelja?",
-        "Da li si ikada pobegao od kuće?",
-        "Najlepša uspomena iz detinjstva?"
+        "Da li te je nekada odbio dečko ili devojka i kako je to izgledalo?",
+        "Da li znaš neku tajnu o nekome odavde?",
+        "Koja ti je najsramotnija situacija sa roditeljima?",
+        "Koji ti je bio najneprijatniji poljubac?",
+        "Koja je najsramotnija stvar koju si uradio pijan?",
+        "Koji nadimak ti je neko dao, a ne želiš da se sazna?",
+        "Kada si poslednji put masturbirao?"
       ]
     },
     {
@@ -70,13 +73,20 @@
       "name": "Friendship",
       "color": "#92CBFF",
       "cards": [
-        "Najveća svađa koju si imao sa nekim ovde?",
-        "Nabroj 3 stvari koje su ti najbitnije kod prijateljstva.",
-        "Šta je najlepše što ti je neko uradio u poslednjih mesec dana?",
+        "Nabroj tri stvari koje su ti najbitnije u prijateljstvu.",
+        "Koja je najlepša stvar koju je neko uradio za tebe u poslednjih mesec dana?",
         "Da li si nekada izdao prijatelja zbog ljubavi?",
-        "Koja je presudna osobina zbog koje bi prestao da se družiš sa nekim?",
-        "Da li si nekoga izbacio iz svog života, a da ti nedostaje?",
-        "Šta bi voleo da ljudi više cene kod tebe?"
+        "Zbog koje osobine bi prestao da se družiš sa nekim?",
+        "Da li ti nedostaje neko koga si sam izbacio iz svog života?",
+        "Šta bi voleo da ljudi više cene kod tebe?",
+        "Šta nikada ne bi oprostio prijatelju?",
+        "Koji ti je prijatelj najviše nedostajao kada ste se udaljili?",
+        "Da li bi rekao prijatelju da ga partner vara, čak i po cenu prijateljstva?",
+        "Kada si se poslednji put osećao izostavljeno iz društva?",
+        "Da li imaš prijatelja za kog misliš da te koristi?",
+        "Zbog čega si se poslednji put naljutio na nekoga?",
+        "Šta bi tvoji prijatelji rekli da je tvoja najgora osobina?",
+        "Da li si ikada ispričao tuđu tajnu?"
       ]
     },
     {
@@ -84,21 +94,52 @@
       "name": "Romance",
       "color": "#FF9E9E",
       "cards": [
-        "Koliki je tvoj kiss count?",
+        "Sa koliko osoba si se do sada poljubio?",
         "Kada si se poslednji put poljubio sa nekim?",
         "Kada si poslednji put bio zaljubljen?",
-        "Da li si ikad imao tajnu simpatiju u ovom društvu?",
-        "Najluđa stvar koju si uradio zbog nekoga?",
+        "Koja je najluđa stvar koju si uradio zbog nekoga?",
         "Da li si bio sa nekim ko je pre tebe bio sa tvojim prijateljem?",
-        "U koga si najviše bio zaljubljen do sada?",
-        "Da li si ikada varao ili bio prevaren?",
-        "Da li si nekada muvao nekog ko je zauzet?",
+        "U koga si do sada bio najviše zaljubljen?",
+        "Da li si ikada nekoga prevario ili bio prevaren?",
+        "Da li si nekada muvao nekoga ko je zauzet?",
         "Da li si ikada imao osećanja prema dvoje ljudi u isto vreme?",
-        "Najčudnija stvar koja ti se svidela kod neke osobe?",
-        "Da li bi bio sa nekim ko je stariji/mlađi 10+ godina?",
-        "Koji je razlog raskida tvoje najduže veze?",
-        "Koliko je najmanje vremena prošlo dok nisi rekao `volim te`?",
-        "Koji je tvoj tip dečka/devojke?"
+        "Koja je najčudnija stvar koja ti se svidela kod neke osobe?",
+        "Da li bi bio sa nekim ko je više od deset godina stariji ili mlađi od tebe?",
+        "Zbog čega se završila tvoja najduža veza?",
+        "Posle koliko vremena si nekome najbrže rekao „volim te“?",
+        "Kakav dečko ili devojka su tvoj tip?",
+        "Da li još uvek misliš na nekoga iz prošlosti?",
+        "Šta prvo primetiš kod osobe koja ti se sviđa?",
+        "Da li si ikada bio u situationship-u i kako se završio?",
+        "Kako izgleda tvoj savršen dejt?",
+        "Da li si ikada glumio da ti se neko sviđa?",
+        "Koja je tvoja najveća greška u vezi?",
+        "Koga si najduže preboljevao i koliko je trajalo?",
+        "Da li bi se vratio nekom od bivših?"
+      ]
+    },
+    {
+      "id": "hottake",
+      "name": "Hot Take",
+      "color": "#F5E08A",
+      "cards": [
+        "Mogu li muškarac i žena da budu samo prijatelji?",
+        "Da li je lajkovanje tuđih slika vid varanja?",
+        "Da li bi partneru trebalo dati šifru od telefona?",
+        "Koje popularno mišljenje ti je potpuno glupo?",
+        "Da li je u redu ostati u kontaktu sa bivšima?",
+        "Ko bi trebalo da plati na prvom dejtu?",
+        "Da li se ljudi zaista menjaju?",
+        "Šta svi vole, a ti ne podnosiš?",
+        "Da li je emotivno varanje gore od fizičkog?",
+        "Da li je u redu muvati bivšu osobu svog prijatelja?",
+        "Da li je body count bitan?",
+        "Da li ljubav na daljinu može da uspe?",
+        "Da li je novac bitan u vezi?",
+        "Da li partner sme da ima najboljeg prijatelja suprotnog pola?",
+        "Da li je u redu da partner ide na more bez tebe?",
+        "Da li je ljubomora znak ljubavi?",
+        "Da li bivši mogu da ostanu prijatelji?"
       ]
     },
     {
@@ -107,11 +148,19 @@
       "color": "#E88BE8",
       "cards": [
         "Pokaži poslednje 3 slike iz galerije.",
-        "Nazovi nekog i reci mu da ga voliš.",
+        "Nazovi nekoga i reci mu da ga voliš.",
         "Pročitaj naglas poslednju poruku koju si poslao.",
         "Promeni Instagram bio na tekst koji grupa smisli (ostaje 10 minuta).",
-        "Daj grupi da ti lista Google istoriju 60 sekundi.",
-        "Pošalji srce osobi koju grupa izabere iz tvojih kontakata."
+        "Dozvoli grupi da 60 sekundi lista tvoju Google istoriju.",
+        "Pošalji srce osobi koju grupa izabere iz tvojih kontakata.",
+        "Pokaži šta si poslednje pretražio u ChatGPT-u.",
+        "Reci po jednu stvar koju ceniš kod svakoga ovde.",
+        "Pošalji glasovnu poruku u kojoj pevaš osobi koju grupa izabere.",
+        "Pročitaj naglas svoju poslednju belešku u telefonu.",
+        "Pokaži najstariju sliku sebe koju imaš u telefonu.",
+        "Uradi deset čučnjeva dok pričaš o svojoj poslednjoj simpatiji.",
+        "Pokaži s kim se najviše dopisuješ.",
+        "Ispričaj najgori vic koji znaš tako da se neko nasmeje."
       ]
     }
   ]

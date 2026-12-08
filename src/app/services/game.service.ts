@@ -1,17 +1,24 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Card, CardsData } from '../models/card.model';
+import { Bonus, Card, CardsData } from '../models/card.model';
 import { BehaviorSubject, Observable } from 'rxjs';
 
-// Šansa da pitanje dobije bonus "pitaj još jednu osobu" (0 = nikad, 1 = uvek)
-const BONUS_CHANCE = 0.15;
+// Šansa da pitanje dobije neki od bonusa (0 = nikad, 1 = uvek)
+const BONUS_CHANCE = 0.2;
+
+const BONUSES: Bonus[] = [
+  { title: 'Pitaj još jednog', text: 'Imaš pravo da ovo pitanje postaviš još jednoj osobi.' },
+  { title: 'Prebaci', text: 'Ne moraš da odgovoriš, prebaci pitanje na koga želiš.' },
+  { title: 'Svi odgovaraju', text: 'Na ovo pitanje odgovaraju svi, redom.' },
+  { title: 'Tvoje pitanje', text: 'Kada odgovoriš, postavi bilo kome pitanje koje želiš.' }
+];
 
 @Injectable({
   providedIn: 'root'
 })
 export class GameService {
-  /** Izabrane kategorije; prazan niz znači "Everything". */
-  selectedCategories: string[] = [];
+  /** Čekirane kategorije; null znači "Everything". */
+  selectedCategories: string[] | null = null;
 
   private allCards: Card[] = [];
   private allChallengeCards: Card[] = [];
@@ -42,13 +49,13 @@ export class GameService {
           category: cat.id,
           categoryName: cat.name,
           color: cat.color,
-          bonus: false
+          bonus: null
         };
         
         // Spremi Challenge kartice odvojeno, ne uključuj ih u običan deck
         if (cat.id === 'challenge') {
           this.allChallengeCards.push(card);
-        } else if (this.selectedCategories.length === 0 || this.selectedCategories.includes(cat.id)) {
+        } else if (this.selectedCategories === null || this.selectedCategories.includes(cat.id)) {
           // U špil idu samo izabrane kategorije
           this.allCards.push(card);
         }
@@ -76,7 +83,10 @@ export class GameService {
 
     const card = this.deck.pop()!;
     this.usedCards.push(card);
-    this.currentCard$.next({ ...card, bonus: Math.random() < BONUS_CHANCE });
+    const bonus = Math.random() < BONUS_CHANCE
+      ? BONUSES[Math.floor(Math.random() * BONUSES.length)]
+      : null;
+    this.currentCard$.next({ ...card, bonus });
     this.cardsRemaining$.next(this.deck.length);
   }
 

@@ -4,7 +4,7 @@
     <h1>Koliko si iskren večeras?</h1>
   </header>
 
-  <button type="button" class="everything" [class.on]="everything" [attr.aria-pressed]="everything" (click)="pickEverything()">
+  <button type="button" class="everything" [class.on]="everything" [attr.aria-pressed]="everything" (click)="toggleEverything()">
     Everything
   </button>
 
@@ -13,20 +13,26 @@
       type="button"
       class="category"
       *ngFor="let c of categories"
-      [class.on]="isPicked(c.id)"
-      [class.checked]="everything || isPicked(c.id)"
-      [attr.aria-pressed]="isPicked(c.id)"
+      [class.on]="isChecked(c.id)"
+      [attr.aria-pressed]="isChecked(c.id)"
       [style.--cat]="c.color"
       (click)="toggle(c.id)"
     >
-      <span class="mark" aria-hidden="true"></span>
+      <span class="head">
+        <span class="mark" aria-hidden="true"></span>
+        <span class="count">{{ c.cards.length }}</span>
+      </span>
       <span>{{ c.name }}</span>
     </button>
   </div>
 
-  <button type="button" class="start" (click)="onStart()">Kreni</button>
+  <p class="total" role="status">
+    {{ questionCount ? 'Pitanja u igri: ' + questionCount : 'Izaberi bar jednu kategoriju' }}
+  </p>
 
-  <a href="https://velimirovic.github.io/portfolio" target="_blank" rel="noopener" class="author">
+  <button type="button" class="start" (click)="onStart()" [disabled]="!questionCount">Kreni</button>
+
+  <a href="https://velimirovic.github.io" target="_blank" rel="noopener" class="author">
     Made by Marko Velimirović
   </a>
 </div>
