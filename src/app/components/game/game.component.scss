@@ -1,15 +1,16 @@
 :host {
   display: block;
+  height: 100%;
 }
 
 .game {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: clamp(10px, 1.8dvh, 16px);
   max-width: 420px;
-  min-height: 100dvh;
+  height: 100%;
   margin: 0 auto;
-  padding: 28px 22px;
+  padding: calc(var(--safe-top) + clamp(10px, 2.5dvh, 28px)) 22px calc(var(--safe-bottom) + clamp(12px, 2.5dvh, 28px));
   overflow: hidden;
 }
 
@@ -48,11 +49,12 @@
 .card {
   position: relative;
   flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 20px;
-  padding: 28px;
+  padding: clamp(18px, 3.5dvh, 28px) 28px;
   overflow: hidden;
   border: 1px solid #32323e;
   border-radius: 28px;
@@ -76,7 +78,7 @@
 }
 
 .question {
-  font-size: clamp(28px, 10vw, 40px);
+  font-size: clamp(22px, min(10vw, 4.8dvh), 40px);
   font-weight: 700;
   line-height: 1.1;
 }
@@ -232,7 +234,7 @@
   .game {
     gap: 20px;
     max-width: 640px;
-    height: 100dvh;
+    height: 100%;
     min-height: 600px;
     max-height: 860px;
     padding: 32px 24px;

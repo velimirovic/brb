@@ -16,8 +16,11 @@ import { CardsData, Category } from './models/card.model';
   styles: [`
     :host {
       display: block;
-      width: 100%;
-      min-height: 100dvh;
+      position: fixed;
+      inset: 0;
+      overflow-x: hidden;
+      overflow-y: auto;
+      overscroll-behavior: none;
     }
   `]
 })

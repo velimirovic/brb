@@ -6,6 +6,9 @@
   --text: #f4f4f6;
   --muted: #8e8e9c;
   --accent: #b9a8ff;
+  // Prostor koji zauzimaju notch / Dynamic Island i donja crta
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 *, *::before, *::after {
@@ -16,8 +19,9 @@
 
 html, body {
   width: 100%;
-  min-height: 100dvh;
-  overflow-x: hidden;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
   touch-action: pan-x pan-y; // bez pinch i double-tap zuma
   background: var(--bg);
   color: var(--text);
