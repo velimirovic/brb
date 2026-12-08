@@ -124,3 +124,43 @@
   color: var(--muted);
   font-size: 12px;
 }
+
+// Računar: širi raspored, kategorije u tri kolone, sve centrirano
+@media (min-width: 900px) and (min-height: 600px) {
+  .home {
+    justify-content: center;
+    gap: 18px;
+    max-width: 760px;
+    padding: 32px 24px;
+  }
+
+  .categories {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .category {
+    min-height: 120px;
+    font-size: 19px;
+  }
+
+  .total {
+    margin-top: 8px;
+  }
+
+  .start {
+    align-self: center;
+    width: 320px;
+  }
+}
+
+@media (hover: hover) {
+  .everything:hover,
+  .category:hover {
+    background: var(--surface-on);
+  }
+
+  .start:not(:disabled):hover {
+    filter: brightness(1.08);
+  }
+}
